@@ -1,0 +1,35 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
+.ipynb_checkpoints/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- OS / Editor ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- Data / outputs (keep the folder, ignore contents) ---
+output/*
+data/*
+!output/.gitkeep
+!data/.gitkeep
+
+# --- Secrets ---
+.env
+.env.*
+*.key
+*.pem
