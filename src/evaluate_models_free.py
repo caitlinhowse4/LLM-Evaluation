@@ -35,7 +35,7 @@ def main():
 
     rows = []
     for it in items:
-        ref = it["human_summary"]
+        ref = it["baseline_summary"]
         a = it["model_a_summary"]
         b = it["model_b_summary"]
 
@@ -48,7 +48,7 @@ def main():
             "model_a_name": it["model_a_name"],
             "model_b_name": it["model_b_name"],
             "rougeL_a": float(rouge_a["rougeL"][0]),
-            "rougeL_b": float(rouge_b["rougeL"][0]),
+            "rougeL_b": float(rouge_b["rougeL"][0])
         })
 
     df = pd.DataFrame(rows)
@@ -56,11 +56,11 @@ def main():
     # BERTScore across all docs (more efficient in batch)
     bert_a = compute_bertscore(
         cands=[it["model_a_summary"] for it in items],
-        refs=[it["human_summary"] for it in items],
+        refs=[it["baseline_summary"] for it in items],
     )
     bert_b = compute_bertscore(
         cands=[it["model_b_summary"] for it in items],
-        refs=[it["human_summary"] for it in items],
+        refs=[it["baseline_summary"] for it in items],
     )
     df["bertscore_f1_a"] = bert_a
     df["bertscore_f1_b"] = bert_b
