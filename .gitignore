@@ -33,3 +33,6 @@ data/*
 .env.*
 *.key
 *.pem
+
+
+.venv/
